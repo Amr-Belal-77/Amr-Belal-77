@@ -5,7 +5,7 @@
 I build intelligent products that connect models, language, data, and software to real-world use cases. My work spans LLM applications, agentic and multi-agent workflows, NLP, computer vision, machine learning, APIs, testing, and deployment.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://amr-belal-77.github.io/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/amr-belal-a13437250/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/amr-belal7/)
 [![Resume](https://img.shields.io/badge/Targeted_Resume-7C3AED?style=for-the-badge&logo=readthedocs&logoColor=white)](https://amr-belal-77.github.io/Amr_Belal_Applied_AI_GenAI_Engineer_Resume.pdf)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:amrbelal876@gmail.com)
 
@@ -50,5 +50,5 @@ I build intelligent products that connect models, language, data, and software t
 I am open to Applied AI, Generative AI, LLM application, and agentic AI engineering opportunities.
 
 - Portfolio: [amr-belal-77.github.io](https://amr-belal-77.github.io/)
-- LinkedIn: [Amr Belal](https://www.linkedin.com/in/amr-belal-a13437250/)
+- LinkedIn: [Amr Belal](https://www.linkedin.com/in/amr-belal7/)
 - Email: [amrbelal876@gmail.com](mailto:amrbelal876@gmail.com)
