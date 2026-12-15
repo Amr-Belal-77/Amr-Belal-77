@@ -2,11 +2,16 @@
 
 [Portfolio](https://amr-belal-77.github.io/) &nbsp; • &nbsp; [LinkedIn](https://www.linkedin.com/in/amr-belal7/) &nbsp; • &nbsp; [Resume](https://amr-belal-77.github.io/Amr_Belal_Applied_AI_GenAI_Engineer_Resume.pdf) &nbsp; • &nbsp; [Email](mailto:amrbelal876@gmail.com)
 
+I build research agents and bilingual voice interfaces. [ISH](https://github.com/Amr-Belal-77/ISH-Intelligent-Spherical-Home) brings voice commands to a home robot. [SourceCraft](https://github.com/Amr-Belal-77/sourcecraft-research) checks research drafts against their sources before returning a cited report.
+
 ![About Amr — AI degree, DEPI training, bilingual robotics and research agents](about.png)
 
 ### 🟥 stack
 
-[![Python, TensorFlow, FastAPI, Flask, PostgreSQL, Docker, Git, GitHub Actions and Raspberry Pi](https://skillicons.dev/icons?i=python,tensorflow,fastapi,flask,postgres,docker,git,githubactions,raspberrypi&theme=dark)](https://amr-belal-77.github.io/)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,tensorflow,fastapi,flask,postgres,docker,git,githubactions,raspberrypi&amp;theme=light">
+  <img src="https://skillicons.dev/icons?i=python,tensorflow,fastapi,flask,postgres,docker,git,githubactions,raspberrypi&amp;theme=dark" alt="Python, TensorFlow, FastAPI, Flask, PostgreSQL, Docker, Git, GitHub Actions and Raspberry Pi">
+</picture>
 
 <details>
 <summary>Education, training and tools</summary>
@@ -80,7 +85,7 @@
 
 ### 🟥 contact
 
-I am open to Applied AI, Generative AI, LLM application, and agentic AI engineering opportunities.
+I’m open to Applied AI and Generative AI engineering roles.
 
 - Portfolio: [amr-belal-77.github.io](https://amr-belal-77.github.io/)
 - LinkedIn: [Amr Belal](https://www.linkedin.com/in/amr-belal7/)
