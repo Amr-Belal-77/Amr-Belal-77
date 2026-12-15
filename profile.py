@@ -98,7 +98,7 @@ def render(mode, weeks, repos):
             rect(721+i*6,208+j*6,6,6,ink if (i+j)%2 else bg,0)
     label(712,256,"APPROVED",17,ink,700)
     add(f'<circle cx="0" cy="0" r="6" fill="{ink}"><animateMotion dur="5s" repeatCount="indefinite" path="{track}"/></circle>')
-    save("circuit",310)
+    save("sourcecraft",310)
     days = [day for week in weeks for day in week["contributionDays"]]
     counts = [d["contributionCount"] for d in days]
     rect(0,0,1080,426,bg,20)
