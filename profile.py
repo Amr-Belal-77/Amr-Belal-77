@@ -1,4 +1,5 @@
 """Render GitHub profile graphics using gh and the Python standard library."""
+from base64 import b64encode
 import json
 import subprocess
 from collections import Counter
@@ -61,27 +62,43 @@ def render(mode, weeks, repos):
         out.clear()
 
     rect(0, 0, 1080, 310, bg, 20)
-    for x in range(610, 1060, 24):
-        for y in range(24, 300, 24):
-            rect(x, y, 2, 2, ramp[1], 1)
+    # Reuse the animated portrait in its original pixel grid, clipping the old lettering.
+    gif = b64encode(Path("amr.gif").read_bytes()).decode("ascii")
+    add('<defs><clipPath id="visor"><rect x="30" y="25" width="208" height="260" rx="16"/></clipPath></defs>')
+    add(f'<g clip-path="url(#visor)"><image x="-8" y="5" width="990" height="279" href="data:image/gif;base64,{gif}"/></g>')
+    for x,y,s,t in [(43,39,1,1),(225,39,-1,1),(43,269,1,-1),(225,269,-1,-1)]:
+        add(f'<path d="M{x+17*s} {y}H{x}v{17*t}" fill="none" stroke="#46dccc" stroke-width="3"/>')
     for i in range(3):
-        add(f'<path d="M{44+i*13} 54 l8 -18 h8 l-8 18Z" fill="{hot}"/>')
-    label(102, 52, "GIZA, EGYPT   /   77", 18, dim, 700)
-    label(40, 150, "Amr Belal", 92, ink, 700, "Arial,sans-serif")
-    label(45, 199, "Applied AI & Generative AI Engineer", 29, ink, 600, "Arial,sans-serif")
-    label(46, 266, "AI AGENTS   /   ROBOTICS   /   RACE FORECASTING", 17, cool, 700)
-    track = "M740 236 L968 236 Q1049 236 1000 167 L926 65 Q895 23 850 59 L804 96 Q780 115 806 137 L844 162 Q865 182 833 182 L724 152 C651 132 627 236 740 236 Z"
-    for color, width in [(ramp[0], 26), (cool, 5)]:
-        add(f'<path d="{track}" stroke="{color}" stroke-width="{width}" fill="none"/>')
-    for x, y, title, dx, dy in [(724,152,"INPUT",-59,-32),(850,59,"MODEL",-80,-13),(968,236,"EVAL",-21,46)]:
+        add(f'<path d="M{288+i*12} 69 l8 -18 h7 l-8 18Z" fill="{hot}"/>')
+    label(340,67,"77   /   GIZA, EGYPT",17,dim,700)
+    label(282,148,"Amr Belal",74,ink,700,"Arial,sans-serif")
+    label(287,190,"Applied AI & Generative AI",26,ink,600,"Arial,sans-serif")
+    label(287,222,"Engineer",26,ink,600,"Arial,sans-serif")
+    label(288,265,"AGENTS   /   VISION   /   ROBOTICS",16,cool,700)
+    for x in range(690,1060,19):
+        for y in range(25,300,19):
+            rect(x,y,2,2,ramp[1],1)
+    label(713,46,"SOURCECRAFT  /  AGENT FLOW",18,dim,700)
+    track = "M733 105 H964 C1048 105 1048 220 964 220 H733"
+    for color,width in [(ramp[0],22),(cool,5)]:
+        add(f'<path d="{track}" stroke="{color}" stroke-width="{width}" stroke-linecap="round" fill="none"/>')
+    # A review can send the draft back for writing or further research.
+    for path in ["M964 207 V122","M954 211 L917 163 H764 Q733 163 733 132 V122"]:
+        add(f'<path d="{path}" stroke="{hot}" stroke-width="3" stroke-dasharray="5 5" fill="none"/>')
+    for x in [733,964]:
+        add(f'<path d="M{x} 118 l-6 10 h12Z" fill="{hot}"/>')
+    label(784,151,"RETRY",15,hot,700)
+    for x,y,title,dx,dy in [(733,105,"RESEARCH",-21,-21),(964,105,"WRITE",-26,-21),(964,220,"REVIEW",-31,36)]:
         add(f'<circle cx="{x}" cy="{y}" r="10" fill="{hot}" stroke="{bg}" stroke-width="4"/>')
-        label(x+dx,y+dy,title,16,ink,700)
-    add(f'<circle cx="0" cy="0" r="7" fill="{ink}"><animateMotion dur="7s" repeatCount="indefinite" path="{track}"/></circle>')
+        label(x+dx,y+dy,title,17,ink,700)
+    for x,y,d in [(849,105,1),(849,220,-1)]:
+        add(f'<path d="M{x} {y-8} l{12*d} 8 l{-12*d} 8Z" fill="{cool}"/>')
     for i in range(4):
         for j in range(4):
-            rect(790+i*6,224+j*6,6,6,ink if (i+j)%2 else bg,0)
+            rect(721+i*6,208+j*6,6,6,ink if (i+j)%2 else bg,0)
+    label(712,256,"APPROVED",17,ink,700)
+    add(f'<circle cx="0" cy="0" r="6" fill="{ink}"><animateMotion dur="5s" repeatCount="indefinite" path="{track}"/></circle>')
     save("circuit",310)
-
     days = [day for week in weeks for day in week["contributionDays"]]
     counts = [d["contributionCount"] for d in days]
     rect(0,0,1080,426,bg,20)
