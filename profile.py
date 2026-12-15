@@ -94,12 +94,37 @@ def render(mode, weeks, repos):
             rect(605+i*5,213+j*5,5,5,ink if (i+j)%2 else bg,0)
     label(570,271,"APPROVED",19,ink,700)
 
-    # Each subpath starts a new run. Both correction routes revisit review.
-    laps = [start+review+finish, start+review+rewrite+review+finish,
-            start+review+finish, start+review+research+" H905"+review+finish]
-    motion = " ".join(laps)
+    # Arc lengths in SVG units (getTotalLength), durations in seconds.
+    # An unchanged distance for one second holds the car at every review.
+    write_leg = (" H905", 290, 2)
+    to_review = (review, 294.349, 2)
+    decide = ("", 0, 1)
+    legs = []
+    for correction in ("", "write", "", "research"):
+        legs.extend([("M615 86", 0, 0), write_leg, to_review, decide])
+        if correction:
+            if correction == "research":
+                legs.extend([(research, 473.522, 3), write_leg])
+            else:
+                legs.append((rewrite, 237.598, 1.7))
+            legs.extend([to_review, decide])
+        legs.append((finish, 290, 1.6))
+
+    motion = "".join(path for path, _, _ in legs)
+    times, distances, curves = [0], [0], []
+    for _, length, seconds in legs:
+        if seconds:
+            times.append(times[-1] + seconds)
+            distances.append(distances[-1] + length)
+            curves.append(".42 0 .58 1" if length else "0 0 1 1")
+
+    def fractions(values):
+        return ";".join(f"{v / values[-1]:.9f}" for v in values)
+
     add('<g>')
-    add(f'<animateMotion dur="29s" rotate="auto" repeatCount="indefinite" path="{motion}"/>')
+    add(f'<animateMotion dur="{times[-1]:g}s" rotate="auto" repeatCount="indefinite" '
+        f'path="{motion}" calcMode="spline" keyTimes="{fractions(times)}" '
+        f'keyPoints="{fractions(distances)}" keySplines="{";".join(curves)}"/>')
     # Top-down open-wheel sprite, nose pointing along the path tangent.
     sprite = [
         "....kkkk..........kkk..",
