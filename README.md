@@ -9,7 +9,7 @@ I build research agents and bilingual voice interfaces. [ISH](https://github.com
 ### 🟥 stack
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python,tensorflow,fastapi,flask,postgres,docker,git,githubactions,raspberrypi&amp;theme=light">
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python%2Ctensorflow%2Cfastapi%2Cflask%2Cpostgres%2Cdocker%2Cgit%2Cgithubactions%2Craspberrypi&amp;theme=light">
   <img src="https://skillicons.dev/icons?i=python,tensorflow,fastapi,flask,postgres,docker,git,githubactions,raspberrypi&amp;theme=dark" alt="Python, TensorFlow, FastAPI, Flask, PostgreSQL, Docker, Git, GitHub Actions and Raspberry Pi">
 </picture>
 
