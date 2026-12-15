@@ -1,12 +1,13 @@
-![Amr Belal — Applied AI and Generative AI Engineer in Giza, Egypt](amr.gif)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/circuit-dark.svg">
+  <img width="100%" src="./assets/circuit-light.svg" alt="Amr Belal | Applied AI and Generative AI Engineer in Giza, Egypt">
+</picture>
 
 [Portfolio](https://amr-belal-77.github.io/) &nbsp; • &nbsp; [LinkedIn](https://www.linkedin.com/in/amr-belal7/) &nbsp; • &nbsp; [Resume](https://amr-belal-77.github.io/Amr_Belal_Applied_AI_GenAI_Engineer_Resume.pdf) &nbsp; • &nbsp; [Email](mailto:amrbelal876@gmail.com)
 
-I build research agents and bilingual voice interfaces. [ISH](https://github.com/Amr-Belal-77/ISH-Intelligent-Spherical-Home) brings voice commands to a home robot. [SourceCraft](https://github.com/Amr-Belal-77/sourcecraft-research) checks research drafts against their sources before returning a cited report.
+I build AI systems that work with language, cameras and sensors. My research agents check their sources, my home robot understands Arabic and English, and my Formula 1 models test predictions against later races.
 
-![About Amr — AI degree, DEPI training, bilingual robotics and research agents](about.png)
-
-### 🟥 stack
+### 01　Tools
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python%2Ctensorflow%2Cfastapi%2Cflask%2Cpostgres%2Cdocker%2Cgit%2Cgithubactions%2Craspberrypi&amp;theme=light">
@@ -29,7 +30,7 @@ I build research agents and bilingual voice interfaces. [ISH](https://github.com
 
 **Data & Systems:** Pandas, NumPy, Matplotlib, Seaborn, Plotly, Supabase, PostgreSQL, ESP32, Raspberry Pi, IoT
 
-## Training
+**Training**
 
 - **Generative AI Intern - DEPI / EYouth** | Nov 2025 - Jul 2026
 - **Data Science Intern - DEPI / AMIT** | Oct 2024 - May 2025
@@ -38,11 +39,16 @@ I build research agents and bilingual voice interfaces. [ISH](https://github.com
 
 </details>
 
-![345 contributions over the last year, activity and primary languages as of 16 Dec 2026](activity.png)
+### 02　GitHub activity
 
-<sub>Snapshot · 16 Dec 2026 · Contributions and active days over 12 months · Public repositories and stars exclude forks.</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
+  <img width="100%" src="./assets/activity-light.svg" alt="Daily contributions over the past year, active days, public repositories, stars and primary languages">
+</picture>
 
-### 🟥 projects &nbsp; <sub><code>gh repo list</code></sub>
+<sub>Updated daily · Repository, star and language counts exclude forks and private repositories.</sub>
+
+### 03　Selected projects
 
 <table>
 <tr>
@@ -81,9 +87,21 @@ I build research agents and bilingual voice interfaces. [ISH](https://github.com
 <sub>NLTK · Gensim · Precision · Recall · F1</sub>
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<b><a href="https://github.com/Amr-Belal-77/f1-race-forecast">F1 Race Forecast</a></b>
+<p>Explore how the starting grid changes predicted driver rankings. Walk-forward tests compare forecasts with results from later races.</p>
+<sub><a href="https://f1-race-forecast.streamlit.app/">Live demo</a> · XGBoost · Streamlit</sub>
+</td>
+<td width="50%" valign="top">
+<b><a href="https://github.com/Amr-Belal-77/AI-LimitClock">AI LimitClock</a></b>
+<p>Track AI subscription limits, reset times and local usage from the Windows system tray.</p>
+<sub>Windows · Developer tools</sub>
+</td>
+</tr>
 </table>
 
-### 🟥 contact
+### 04　Contact
 
 I’m open to Applied AI and Generative AI engineering roles.
 
