@@ -1,5 +1,4 @@
 """Render GitHub profile graphics using gh and the Python standard library."""
-from base64 import b64encode
 import json
 import subprocess
 from collections import Counter
@@ -62,43 +61,66 @@ def render(mode, weeks, repos):
         out.clear()
 
     rect(0, 0, 1080, 310, bg, 20)
-    # Reuse the animated portrait in its original pixel grid, clipping the old lettering.
-    gif = b64encode(Path("amr.gif").read_bytes()).decode("ascii")
-    add('<defs><clipPath id="visor"><rect x="30" y="25" width="208" height="260" rx="16"/></clipPath></defs>')
-    add(f'<g clip-path="url(#visor)"><image x="-8" y="5" width="990" height="279" href="data:image/gif;base64,{gif}"/></g>')
-    for x,y,s,t in [(43,39,1,1),(225,39,-1,1),(43,269,1,-1),(225,269,-1,-1)]:
-        add(f'<path d="M{x+17*s} {y}H{x}v{17*t}" fill="none" stroke="#46dccc" stroke-width="3"/>')
     for i in range(3):
-        add(f'<path d="M{288+i*12} 69 l8 -18 h7 l-8 18Z" fill="{hot}"/>')
-    label(340,67,"77   /   GIZA, EGYPT",17,dim,700)
-    label(282,148,"Amr Belal",74,ink,700,"Arial,sans-serif")
-    label(287,190,"Applied AI & Generative AI",26,ink,600,"Arial,sans-serif")
-    label(287,222,"Engineer",26,ink,600,"Arial,sans-serif")
-    label(288,265,"AGENTS   /   VISION   /   ROBOTICS",16,cool,700)
-    for x in range(690,1060,19):
+        add(f'<path d="M{42+i*13} 61 l9 -19 h8 l-9 19Z" fill="{hot}"/>')
+    label(102,59,"77  /  GIZA, EGYPT",18,dim,700)
+    label(36,145,"Amr Belal",82,ink,700,"Arial,sans-serif")
+    label(42,193,"Applied AI & Generative AI Engineer",26,ink,600,"Arial,sans-serif")
+    label(43,260,"AGENTS   /   VISION   /   ROBOTICS",18,cool,700)
+    for x in range(540,1060,19):
         for y in range(25,300,19):
             rect(x,y,2,2,ramp[1],1)
-    label(713,46,"SOURCECRAFT  /  AGENT FLOW",18,dim,700)
-    track = "M733 105 H964 C1048 105 1048 220 964 220 H733"
-    for color,width in [(ramp[0],22),(cool,5)]:
-        add(f'<path d="{track}" stroke="{color}" stroke-width="{width}" stroke-linecap="round" fill="none"/>')
-    # A review can send the draft back for writing or further research.
-    for path in ["M964 207 V122","M954 211 L917 163 H764 Q733 163 733 132 V122"]:
-        add(f'<path d="{path}" stroke="{hot}" stroke-width="3" stroke-dasharray="5 5" fill="none"/>')
-    for x in [733,964]:
-        add(f'<path d="M{x} 118 l-6 10 h12Z" fill="{hot}"/>')
-    label(784,151,"RETRY",15,hot,700)
-    for x,y,title,dx,dy in [(733,105,"RESEARCH",-21,-21),(964,105,"WRITE",-26,-21),(964,220,"REVIEW",-31,36)]:
-        add(f'<circle cx="{x}" cy="{y}" r="10" fill="{hot}" stroke="{bg}" stroke-width="4"/>')
-        label(x+dx,y+dy,title,17,ink,700)
-    for x,y,d in [(849,105,1),(849,220,-1)]:
-        add(f'<path d="M{x} {y-8} l{12*d} 8 l{-12*d} 8Z" fill="{cool}"/>')
+
+    start = "M615 86 H905"
+    review = " C1055 86 1055 228 905 228"
+    rewrite = " C800 228 800 86 905 86"
+    research = " C830 228 846 168 760 168 H615 C531 168 531 86 615 86"
+    finish = " H615"
+    routes = [(start+review+finish,cool,"none"),
+                              ("M905 228"+rewrite,hot,"7 6"),
+                              ("M905 228"+research,hot,"7 6")]
+    for path, _, _ in routes:
+        add(f'<path d="{path}" stroke="{ramp[0]}" stroke-width="30" stroke-linecap="round" fill="none"/>')
+    for path, color, dash in routes:
+        add(f'<path d="{path}" stroke="{color}" stroke-width="3" stroke-dasharray="{dash}" fill="none"/>')
+    for x,y,title,dx,dy in [(615,86,"RESEARCH",-45,-30),(905,86,"WRITE",-27,-30),(905,228,"REVIEW",-33,43)]:
+        add(f'<circle cx="{x}" cy="{y}" r="9" fill="{cool}" stroke="{bg}" stroke-width="4"/>')
+        label(x+dx,y+dy,title,19,ink,700)
+    label(627,137,"SELF-CORRECTION",17,hot,700)
+    for x,y,a,c in [(750,86,0,cool),(750,228,180,cool),(694,168,180,hot),(826,154,-90,hot)]:
+        add(f'<path transform="translate({x} {y}) rotate({a})" d="M-6 -7 L6 0 L-6 7Z" fill="{c}"/>')
     for i in range(4):
-        for j in range(4):
-            rect(721+i*6,208+j*6,6,6,ink if (i+j)%2 else bg,0)
-    label(712,256,"APPROVED",17,ink,700)
-    add(f'<circle cx="0" cy="0" r="6" fill="{ink}"><animateMotion dur="5s" repeatCount="indefinite" path="{track}"/></circle>')
-    save("sourcecraft",310)
+        for j in range(6):
+            rect(605+i*5,213+j*5,5,5,ink if (i+j)%2 else bg,0)
+    label(570,271,"APPROVED",19,ink,700)
+
+    # Each subpath starts a new run. Both correction routes revisit review.
+    laps = [start+review+finish, start+review+rewrite+review+finish,
+            start+review+finish, start+review+research+" H905"+review+finish]
+    motion = " ".join(laps)
+    add('<g>')
+    add(f'<animateMotion dur="29s" rotate="auto" repeatCount="indefinite" path="{motion}"/>')
+    # Top-down open-wheel sprite, nose pointing along the path tangent.
+    sprite = [
+        "....kkkk..........kkk..",
+        "rr..kssk..........ksk.r",
+        "rr..kkkk..rrr.....kkk.r",
+        "rr....ksrrrrrrr....s..r",
+        "rrrwwrrrrrkkwrrrrrrrwwr",
+        "rrrrrrrrrkcckwwwwwwrrrr",
+        "rrrwwrrrrrkkwrrrrrrrwwr",
+        "rr....ksrrrrrrr....s..r",
+        "rr..kkkk..rrr.....kkk.r",
+        "rr..kssk..........ksk.r",
+        "....kkkk..........kkk..",
+    ]
+    palette = dict(k="#080d19",s="#63748d",r="#ff382b",w="#ffffff",c="#36ffda")
+    for row, line in enumerate(sprite):
+        for col, pixel in enumerate(line):
+            if pixel != ".":
+                rect(2*col-23,2*row-11,2.05,2.05,palette[pixel],0)
+    add('</g>')
+    save("agent-race",310)
     days = [day for week in weeks for day in week["contributionDays"]]
     counts = [d["contributionCount"] for d in days]
     rect(0,0,1080,426,bg,20)

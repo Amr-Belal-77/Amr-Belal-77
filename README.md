@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/sourcecraft-dark.svg">
-  <img width="100%" src="./assets/sourcecraft-light.svg" alt="Amr Belal | Applied AI and Generative AI Engineer in Giza, Egypt. SourceCraft researches, writes and reviews drafts, revisiting evidence or wording before approval.">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-race-dark.svg">
+  <img width="100%" src="./assets/agent-race-light.svg" alt="Amr Belal | Applied AI and Generative AI Engineer in Giza, Egypt. A pixel F1 car follows SourceCraft as it researches, writes and reviews drafts, revisiting evidence or wording before approval.">
 </picture>
 
 [Portfolio](https://amr-belal-77.github.io/) &nbsp; • &nbsp; [LinkedIn](https://www.linkedin.com/in/amr-belal7/) &nbsp; • &nbsp; [Resume](https://amr-belal-77.github.io/Amr_Belal_Applied_AI_GenAI_Engineer_Resume.pdf) &nbsp; • &nbsp; [Email](mailto:amrbelal876@gmail.com)
